@@ -51,3 +51,5 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 
 CREATE INDEX IF NOT EXISTS idx_messages_channel_time ON messages(channel_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_channels_guild ON channels(guild_id);
+CREATE INDEX IF NOT EXISTS idx_memberships_guild ON memberships(guild_id);
