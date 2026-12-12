@@ -1,15 +1,9 @@
+# Copy this file to .dev.vars for `npm run dev`. Never commit .dev.vars.
 
-# Copy to .dev.vars for local dev
-JWT_SECRET=change-me-please
-REALTIME_API_KEY=your-realtime-api-key-if-needed
+# Any long random string (at least 16 characters). Example: openssl rand -hex 32
+JWT_SECRET=change-me-to-a-long-random-string
 
-# R2 S3 compatible access keys (optional for server-side presign using AWS v4)
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
-R2_ACCOUNT_ID=
-R2_BUCKET=chat-uploads
-
-
-# Cloudflare Realtime (HTTPS API)
-REALTIME_API_KEY=your-realtime-api-token
-REALTIME_CONNECT_URL=https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/realtime/apps/<APP_ID>/sessions
+# Optional: Cloudflare Realtime SFU app for voice channels.
+# Dashboard -> Realtime -> SFU -> Create application, then copy the App ID and App token.
+REALTIME_APP_ID=
+REALTIME_APP_TOKEN=

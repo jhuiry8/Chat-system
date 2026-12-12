@@ -1,45 +1,39 @@
-
 name = "cf-chat-voice-starter"
 main = "src/worker.ts"
-compatibility_date = "2024-11-15"
-compatibility_flags = ["nodejs_compat"]
+compatibility_date = "2025-06-01"
 
-# --- D1 ---
+# The web client in ./public is served as static files.
+# /api/*, /ws/* and /files/* do not match any file, so they reach the Worker.
+[assets]
+directory = "./public"
+
+# --- D1 (accounts, guilds, channels, messages) ---
+# Run `npx wrangler d1 create chat_d1` and paste the database_id it prints.
 [[d1_databases]]
 binding = "DB"
 database_name = "chat_d1"
 database_id = "REPLACE_WITH_D1_ID"
 
-# --- R2 ---
+# --- R2 (uploaded files) ---
+# Run `npx wrangler r2 bucket create chat-uploads` once.
 [[r2_buckets]]
 binding = "R2"
 bucket_name = "chat-uploads"
 
-# --- Durable Objects ---
+# --- Durable Objects (one room per channel: live chat + voice roster) ---
 [[durable_objects.bindings]]
 name = "ChannelRoom"
 class_name = "ChannelRoom"
 
-[[durable_objects.bindings]]
-name = "VoiceSignal"
-class_name = "VoiceSignal"
-
-# KV for sessions (optional, JWT used by default)
-# [[kv_namespaces]]
-# binding = "SESSIONS"
-# id = "REPLACE_WITH_KV_ID"
-
-[vars]
-# public vars
-CLIENT_ORIGIN = "http://localhost:8787"
-R2_PUBLIC_BASE = "https://pub-REPLACE.r2.dev/chat-uploads"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChannelRoom"]
 
 [observability]
 enabled = true
 
-
-# --- Cloudflare Realtime (HTTPS Connection API) ---
-# Example endpoint (replace with the one from docs for your account/app):
-# REALTIME_CONNECT_URL = "https://api.cloudflare.com/client/v4/accounts/ACCOUNT_ID/realtime/apps/APP_ID/sessions"
-[vars]
-REALTIME_CONNECT_URL = ""
+# Secrets are not stored here. Set them with:
+#   npx wrangler secret put JWT_SECRET
+#   npx wrangler secret put REALTIME_APP_ID      (optional, for voice)
+#   npx wrangler secret put REALTIME_APP_TOKEN   (optional, for voice)
+# For local dev, copy .dev.vars.example to .dev.vars instead.

@@ -1,18 +1,18 @@
-
 {
   "name": "cf-chat-voice-starter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute chat_d1 --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute chat_d1 --remote --file=./schema.sql",
+    "test": "node --experimental-strip-types --no-warnings --test test/worker.test.ts",
     "format": "prettier -w ."
   },
   "devDependencies": {
-    "wrangler": "^3.78.10",
     "prettier": "^3.3.3",
-    "esbuild": "^0.23.0",
-    "typescript": "^5.5.4"
+    "wrangler": "^4.0.0"
   }
 }

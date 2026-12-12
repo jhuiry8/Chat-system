@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,7 +7,7 @@
   <style>
     body { font-family: sans-serif; margin: 0; display: grid; grid-template-columns: 240px 1fr; height: 100vh; }
     aside { border-right: 1px solid #ddd; padding: 12px; overflow: auto; }
-    main { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+    main { display: grid; grid-template-rows: auto 1fr auto auto; height: 100vh; }
     header, footer { padding: 8px 12px; border-bottom: 1px solid #ddd; }
     #messages { padding: 12px; overflow: auto; }
     .msg { margin: 6px 0; }
@@ -16,6 +15,10 @@
     .row { display: flex; gap: 8px; }
     input, button, select { padding: 6px; }
     #voice { padding: 8px 12px; border-top: 1px solid #ddd; }
+    li { cursor: pointer; padding: 2px 0; }
+    li.active { font-weight: bold; }
+    .msg img { max-width: 320px; max-height: 240px; display: block; margin-top: 4px; }
+    #whoami { color: #666; font-size: 0.9em; }
   </style>
 </head>
 <body>
@@ -30,7 +33,9 @@
     <div class="row">
       <button id="register">Register</button>
       <button id="login">Login</button>
+      <button id="logout">Logout</button>
     </div>
+    <div id="whoami">Not logged in</div>
     <hr/>
     <h3>Guilds</h3>
     <div class="row">
@@ -74,16 +79,18 @@
         <button id="send">Send</button>
       </div>
     </footer>
-    <div id="voice">
+    <div id="voice" hidden>
       <div class="row">
         <button id="joinVoice">Join Voice</button>
         <button id="leaveVoice">Leave Voice</button>
-        <select id="micSelect"></select>
+        <select id="micSelect"><option value="">Default mic</option></select>
       </div>
-      <audio id="remoteAudio" autoplay playsinline></audio>
+      <div>In this call:</div>
+      <ul id="participants"></ul>
+      <div id="remoteAudio"></div>
     </div>
   </main>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
